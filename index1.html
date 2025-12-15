@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LIGHT OF THE WORLD - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Light of the World</h1>
+    <p class="subtitle">"Let your light shine"</p>
+
+    <form class="login_form" onsubmit="validateLogin(event)">
+        <label for="username">Username</label>
+        <input type="text" id="username" required>
+
+        <label for="password">Password</label>
+        <div class="password-box">
+            <input type="password" id="password" required>
+            <span onclick="togglePassword()" style="cursor: pointer;">👁️‍🗨️</span>
+        </div>
+
+        <p id="error" style="color: red;"></p>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="demo-credentials">
+        <p><strong>Demo Login Credentials</strong></p>
+        <p>Username: <span>lightuser</span></p>
+        <p>Password: <span>letitsh1ne</span></p>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const psw = document.getElementById("password");
+    psw.type = psw.type === "password" ? "text" : "password";
+}
+
+function validateLogin(event) {
+    event.preventDefault();
+
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+    const error = document.getElementById("error");
+
+    const demoUser = "lightuser";
+    const demoPass = "letitsh1ne";
+
+    if (user === demoUser && pass === demoPass) {
+        localStorage.setItem("loggedIn", "true");
+        error.textContent = "";
+        window.location.href = "main.html";
+    } else {
+        error.textContent = "Invalid username or password.";
+    }
+}
+
+if (localStorage.getItem("loggedIn")) {
+    window.location.href = "main.html";
+}
+</script>
+
+</body>
+</html>
